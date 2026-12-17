@@ -1,6 +1,6 @@
 /* =========================================================
-   Конструктор занять · спільна логіка
-   - шапка, футер, хвиля на фоні
+   Конструктор занять: спільна логіка
+   - шапка, футер
    - рендер форм за конфігом і збирання промпту
    - автозбереження (спільні поля «основи» — для всіх сторінок)
    ========================================================= */
@@ -22,7 +22,7 @@
 
   const AUTHOR = "Дарина Проволовська";
   const BRAND_STYLE =
-    "строго мій фірмовий стиль, не змінюй його: темно-синій фон-градієнт #081F44 → #143660 → #1F3F74, акцент #4569AD, світлий акцент #B9C8E6, текст #EEF3FC; панелі «матове скло» (напівпрозорі, blur, тонка світла рамка, радіус 24px); шрифти Manrope (заголовки), Inter (текст), курсивні акценти Playfair Display; жодних інших кольорів, шрифтів і CSS-фреймворків";
+    "строго мій фірмовий стиль, не змінюй його: спокійний мінімалізм; тло #F2EFE2, білі картки #FFFFFF без рамки з легкою тінню й радіусом 8px, текст #292325; головні кнопки, великі цифри й графіка #8B9864 (текст на них #292325), дрібні зелені написи #4E5C3A, виділення ключового і наведення #F1CFDD, підкреслення посилань #C9688E 2px, помилка або попередження #A8325F; шрифти з Google Fonts: заголовки Lora жирним курсивом (700 italic), підзаголовки Lora звичайним курсивом, увесь інший текст Montserrat 16px з міжрядковим інтервалом 1.6; просторі відступи: 24px усередині картки й між картками, 48–72px між блоками; кнопки щонайменше 44px заввишки; довгі формули переносяться й не виходять за рамку, нічого не ширше за екран від 320px; заборонено градієнти, візерунки, анімований фон, ефект скла, декоративні емодзі, великі літери в заголовках, символ «·» як розділювач (лише множення у формулах), інші кольори, шрифти й CSS-фреймворки";
 
   /* Замкнений шаблон HTML-документа лежить в окремому файлі shablon-konspektu.html.
      Щоб змінити дизайн конспектів — редагуй тільки той файл. */
@@ -34,31 +34,37 @@
       .catch(() => {});
   }
 
-  function styleLock() {
+  /* navi: "prykhovana" — зміст за кнопкою; інакше зміст угорі сторінки */
+  function styleLock(navi) {
+    const doc = navi === "prykhovana" ? DOC_TEMPLATE : DOC_TEMPLATE.replace('<body data-nav="prykhovana">', "<body>");
     return "\n# ФІРМОВИЙ СТИЛЬ — СТРОГО, НЕ ЗМІНЮВАТИ\n" +
       "Оформи результат як ОДИН HTML-файл строго за шаблоном нижче.\n" +
-      "- Скопіюй ДОСЛІВНО, символ у символ: увесь <head> разом із <style>, блок <div class=\"tools\"> (кнопки «Розмір шрифту», «Друк», «Вгору») і фінальний <script>. ЗАБОРОНЕНО змінювати, додавати чи видаляти будь-які CSS-правила, кольори, шрифти, розміри, відступи, кнопки та скрипт.\n" +
+      "- Скопіюй ДОСЛІВНО, символ у символ: увесь <head> разом із <style>, тег <body> з усіма атрибутами, блок <div class=\"tools\"> (кнопки «Розмір шрифту», «Друк», «Вгору», «Вниз» і кнопка «Більше», що їх ховає) і фінальний <script>. ЗАБОРОНЕНО змінювати, додавати чи видаляти будь-які CSS-правила, кольори, шрифти, розміри, відступи, кнопки та скрипт.\n" +
       "- ЗАБОРОНЕНО: атрибут style=\"\", власні класи, інші шрифти, CSS-фреймворки (Tailwind, Bootstrap), інші бібліотеки, крім KaTeX із шаблону; зовнішні зображення — лише через компонент <figure> нижче.\n" +
       "- Змінюй лише текст у квадратних дужках у <header class=\"hero\"> і вміст <main>: секції-зразки заміни реальним змістом. <nav class=\"toc\"> залиш порожнім — зміст збудується сам.\n" +
       "- Використовуй ТІЛЬКИ ці компоненти (як у зразку):\n" +
       "  • розділ: <section class=\"card\"><h2><span class=\"num\">01</span>Назва</h2>…</section> (номери 01, 02, 03…)\n" +
       "  • підзаголовок: <h3>; текст: <p>, <ul>, <ol>, <strong>, <em>\n" +
       "  • формула: <div class=\"formula\">$$…$$</div>, одразу під нею <p class=\"where\">де … — … (одиниця СІ)</p>; формули в тексті — $…$\n" +
-      "  • вставки: <div class=\"callout remember\"><b>Запам'ятай</b>…</div> (зелена), <div class=\"callout info\"><b>Довідка</b>…</div> (синя, також для прикладів розв'язання), <div class=\"callout fact\"><b>Цікавий факт</b>…</div> (рожева), <div class=\"callout warn\"><b>Типова помилка</b>…</div>\n" +
+      "  • вставки: <div class=\"callout remember\"><b>Запам'ятай</b>…</div> (рожева: означення й головні думки), <div class=\"callout info\"><b>Довідка</b>…</div> (кремова, також для прикладів розв'язання), <div class=\"callout fact\"><b>Цікавий факт</b>…</div> (зеленкувата), <div class=\"callout warn\"><b>Типова помилка</b>…</div>\n" +
       "  • таблиця: звичайна <table> з першим рядком <th>\n" +
       "  • словничок: <dl class=\"terms\"><dt>Термін</dt><dd>Пояснення простими словами</dd></dl>\n" +
       "  • питання тесту: <div class=\"q\"><p><strong>1.</strong> Питання?</p><ul class=\"options\"><li>А) …</li><li>Б) …</li></ul></div>\n" +
       "  • відповіді та «Перевір себе»: <details><summary>Питання або «Відповіді та пояснення»</summary><div>…</div></details>\n" +
       "  • пропуск для заповнення: <span class=\"gap\"></span>\n" +
-      "  • зображення (лише перевірене пряме посилання): <figure><img src=\"ПОСИЛАННЯ\" alt=\"Що зображено\" loading=\"lazy\"><figcaption>На що дивитися. <cite>Джерело: NASA/JPL-Caltech · ліцензія</cite></figcaption></figure>\n" +
-      "  • зображення, яке ще треба знайти: <figure class=\"img-slot\"><figcaption><b>Зображення:</b> що показати. <cite>Запит: «…» · Де шукати: …</cite></figcaption></figure>\n" +
-      "  • схема: вбудований <svg> без фону і без атрибута style; кольори лише #081F44 і #13284A (текст, контури), #4569AD (лінії), #E679A6 і #587954 (акценти), #B9C8E6 (заливки); підписи font-family=\"Inter\", не менше 14px\n" +
+      "  • зображення (лише перевірене пряме посилання): <figure><img src=\"ПОСИЛАННЯ\" alt=\"Що зображено\" loading=\"lazy\"><figcaption>На що дивитися. <cite>Джерело: NASA/JPL-Caltech, ліцензія</cite></figcaption></figure>\n" +
+      "  • зображення, яке ще треба знайти: <figure class=\"img-slot\"><figcaption><b>Зображення:</b> що показати. <cite>Запит: «…». Де шукати: …</cite></figcaption></figure>\n" +
+      "  • схема: вбудований <svg viewBox=\"…\" role=\"img\" aria-label=\"Що зображено\"> без фону і без атрибута style; кольори лише currentColor (текст, контури, осі), var(--zelenyi) (основні лінії та вектори), var(--akcent) (другий колір, наголос), var(--olyva) (третій колір), var(--zalyvka) (заливки, сітка); підписи font-family=\"Montserrat\", не менше 14px, не торкаються ліній і країв\n" +
+      "- Заголовки пиши як звичайне речення, не великими літерами. Символ «·» — лише множення у формулах та одиницях (Н·м); між написами став кому або двокрапку. Декоративних емодзі не додавай.\n" +
+      "- Довгі викладки у $$…$$ переносяться самі після =, ⇒ чи ≈; один дуже довгий дріб або корінь розбий на дві формули.\n" +
       "- Якщо для елемента немає компонента — використай звичайний тег без стилів. Дизайн не обговорюй і не «покращуй».\n" +
       "- Віддай лише код HTML в одному блоці, без пояснень до і після.\n\n" +
-      (DOC_TEMPLATE
-        ? "```html\n" + DOC_TEMPLATE + "\n```\n"
+      (doc
+        ? "```html\n" + doc + "\n```\n"
         : "[Шаблон ще не завантажився — онови сторінку конструктора і скопіюй промпт ще раз.]\n");
   }
+
+  const NAV = { "Прихована: зміст за кнопкою": "prykhovana", "Відкрита: зміст угорі сторінки": "" };
 
   const icon = {
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
@@ -75,22 +81,8 @@
   };
 
   /* ---------- оболонка сторінки ---------- */
-  function waveRow(cls, color, amp, len) {
-    let d = "M0 " + (200 - amp);
-    for (let x = 0; x < 2880; x += len) d += " q" + len / 4 + " " + -amp + " " + len / 2 + " 0 t" + len / 2 + " 0";
-    d += " V400 H0 Z";
-    return '<svg class="' + cls + '" viewBox="0 0 2880 400" preserveAspectRatio="none" aria-hidden="true"><path fill="' + color + '" d="' + d + '"/></svg>';
-  }
-
   function mountShell() {
     const page = document.body.dataset.page || "index";
-    const ocean = document.createElement("div");
-    ocean.className = "ocean";
-    ocean.setAttribute("aria-hidden", "true");
-    ocean.innerHTML = '<img class="curl" src="wave.webp" alt="" decoding="async">' +
-      waveRow("w1", "#4569AD", 46, 480) + waveRow("w2", "#1F3F74", 34, 360) + waveRow("w3", "#081F44", 26, 640);
-    document.body.prepend(ocean);
-
     const top = document.getElementById("top");
     if (top) {
       top.className = "topbar";
@@ -107,7 +99,7 @@
     // номер розділу в підписі сторінки — за порядком у меню
     const eb = document.querySelector(".page-head .eyebrow");
     const idx = PAGES.findIndex(p => p.id === page);
-    if (eb && idx > 0) eb.textContent = eb.textContent.replace(/\(\s*\d+\s*·/, "( " + String(idx).padStart(2, "0") + " ·");
+    if (eb && idx > 0) eb.textContent = eb.textContent.replace(/^\s*\d+\./, String(idx).padStart(2, "0") + ".");
 
     // кнопка «Вгору»
     const up = document.createElement("button");
@@ -116,7 +108,7 @@
     up.setAttribute("aria-label", "Повернутися вгору");
     up.title = "Вгору";
     up.textContent = "↑";
-    up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "auto" }));
     document.body.appendChild(up);
     window.addEventListener("scroll", () => up.classList.toggle("show", window.scrollY > 500), { passive: true });
 
@@ -520,6 +512,7 @@
             { type: "seg", name: "ntone", label: "Тон", options: ["Дружній", "Збалансований", "Академічний"], value: "Дружній", full: true, showIf: isStudentNotes },
             { type: "chips", name: "ninclude", label: "Включити", options: ["Головна ідея уроку", "Словничок 2–3 термінів простими словами", "Ключовий висновок", "Питання для самоперевірки", "Таблиця величин і одиниць СІ", "Розв'язані приклади", "Схеми / рисунки (SVG)", "Типові помилки", "Цікавий факт"], value: ["Головна ідея уроку", "Словничок 2–3 термінів простими словами", "Ключовий висновок", "Питання для самоперевірки"], full: true, showIf: isStudentNotes },
             { type: "select", name: "nformat", label: "Формат", options: ["HTML-конспект у стилі сайту", "HTML для друку A4", "Markdown (для освітнього простору)", "Суцільний текст із заголовками"], value: "HTML-конспект у стилі сайту", full: true },
+            { type: "seg", name: "nnav", label: "Навігація", options: Object.keys(NAV), value: Object.keys(NAV)[0], full: true, showIf: { name: "nformat", in: ["HTML-конспект у стилі сайту", "HTML для друку A4"] } },
             { type: "switch", name: "nbrand", label: "Замкнений фірмовий стиль — ШІ не може змінювати дизайн", value: true, showIf: { name: "nformat", in: ["HTML-конспект у стилі сайту", "HTML для друку A4"] } }
           ]
         },
@@ -591,7 +584,7 @@
           ]
         },
         {
-          title: "Рефлексія після заняття", hint: "емоції · що нового · як застосувати", showIf: REFL_LESSON, fields: [
+          title: "Рефлексія після заняття", hint: "емоції, що нового, як застосувати", showIf: REFL_LESSON, fields: [
             { type: "select", name: "rtime", label: "Тривалість", options: ["3 хв", "5 хв", "7 хв"], value: "5 хв" },
             { type: "select", name: "rchannel", label: "Як учні відповідають", options: ["Усно / жестами біля слайда", "Стікери або картки", "Письмово в зошиті", "У чаті (онлайн)", "Mentimeter / Google Forms"], value: "Усно / жестами біля слайда" },
             { type: "switch", name: "rformula", label: "За формулою: мета → емоції → що забираю → дія / інтрига", value: true },
@@ -1054,7 +1047,7 @@
     out += imagesPart(v, ["scenario"]);
     out += reflPart(v, "Рефлексія входить у загальний таймінг заняття (останні " + (v.rtime || "5 хв") + ")" + (v.sslides ? " і має свій слайд (сл. N)" : "") + ".");
     out += quality(v, ["Сума таймінгу — рівно " + v.duration + "; на кожне нове поняття — не менше 5 хв; зміна активності — відповідно до віку.", one ? "Заняття самодостатнє: зрозуміле без попередніх занять." : "Логіка від минулої теми до наступної простежується в усьому сценарії."]);
-    if (f.startsWith("Документ HTML")) out += styleLock().replace("· Конспект", "· Сценарій");
+    if (f.startsWith("Документ HTML")) out += styleLock().replace("— Конспект", "— Сценарій");
     return out;
   }
 
@@ -1115,7 +1108,7 @@
     if (v.refl) out += "\n# Рефлексія\n" + reflCore(v).replace(/ Тривалість — [^.]+\./, "") + "Сформулюй її як самооцінку учня після опрацювання конспекту.\n";
     out += "\n# Формат відповіді\n" + notesFormat(v) + "\n";
     out += quality(v);
-    if (html && v.nbrand) out += styleLock();
+    if (html && v.nbrand) out += styleLock(NAV[v.nnav]);
     return out;
   }
 
@@ -1161,7 +1154,7 @@
     if (v.extra) out += "\nДОДАТКОВО:\n" + v.extra + "\n";
     if ((v.nformat || "").startsWith("HTML") && v.nbrand) {
       out += "\nОФОРМЛЕННЯ: кожен розділ — окрема картка; вставки 📌 → callout remember, 🧭 → callout info, 💡 → callout fact; підсумок розділу — <p><strong>…</strong></p> наприкінці картки.\n";
-      out += styleLock();
+      out += styleLock(NAV[v.nnav]);
     }
     return out;
   }
