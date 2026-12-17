@@ -63,7 +63,7 @@
       html += '<div class="shelf"><span class="label">Полиця ' + (i + 1) + "</span>" +
         r.map(({ m, s }, k) => {
           const t = TYPE[m.type] || { sym: "•", cls: "" };
-          const title = esc(m.title) + (m.grade ? " · " + esc(m.grade) : "");
+          const title = esc(m.title) + (m.grade ? ", " + esc(m.grade) : "");
           return '<a class="book ' + t.cls + (s.tilt ? " tilt" : "") + '" href="' + esc(m.url || "#") + '" style="--w:' + s.w + "px;--h:" + s.h + "px;animation-delay:" + (k * 40 + i * 120) + 'ms" title="' + esc((m.type || "") + ": " + m.title + (m.grade ? " (" + m.grade + ")" : "")) + '" target="_blank" rel="noopener">' +
             '<span class="spine">' + title + '</span><span class="sym">' + t.sym + "</span></a>";
         }).join("") +
