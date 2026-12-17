@@ -1,4 +1,30 @@
 <!doctype html>
+<!--
+ШАБЛОН КОНСПЕКТУ «НМТ з фізики»
+
+ЯК КОРИСТУВАТИСЯ
+1. Скопіюйте файл і дайте копії нову назву.
+2. Замініть усе у [квадратних дужках] своїм змістом. Зайві розділи видаліть цілком: від <section class="card"> до </section>.
+3. Щоб додати розділ, скопіюйте будь-який <section class="card">. Номери, зміст і рік проставляються самі.
+4. Не змінюйте класи, стилі та скрипти.
+
+ПРАВИЛА
+- Формули в LaTeX: $...$ у рядку, $$...$$ окремо. Десяткова кома: 3{,}6. Множення: \cdot. Знак «менше» у формулах: \lt.
+- Символ «·» поза формулами й одиницями не вживаємо. Емодзі не вживаємо. Звертання на «Ви».
+- У рисунках SVG лише ці кольори: currentColor, var(--zelenyi), var(--akcent), var(--olyva), var(--zalyvka), var(--kartka).
+
+ТЕСТ ЗБИРАЄТЬСЯ САМ
+- Розділи мають називатися «Тест…» і «Ключ відповідей», номери запитань і відповідей мають збігатися.
+- Тип запитання визначає запис у ключі:
+    1. Б.                     одна відповідь
+    2. Ні.                    так або ні
+    3. А, В, Д.               кілька відповідей
+    4. 1–Б, 2–А, 3–Г, 4–В.    відповідність
+    5. Б → А → В → Г.         послідовність
+    6. ≈ 12,6 м/с.            число; знак ≈ дозволяє похибку округлення
+    7. (без відповіді)        відкрите запитання, учень звіряє сам
+- У домашньому завданні відповідь стоїть у <details> одразу після блока .q.
+-->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
@@ -106,42 +132,304 @@ footer{margin-top:48px;font-size:.8125rem}
 @page{size:A4;margin:20mm}
 @media print{:root,:root[data-tema="temna"]{--tlo:#fff;--kartka:#fff;--tekst:#000;--na-rozh:#000;--zelenyi:#4E5C3A;--akcent:#A8325F;--zalyvka:#DFE3CE;--svitla:#fff;--liniia:#bbb}html{font-size:11pt!important}.hero{padding:0 0 8mm}.page{padding:0}.tools,.toc,.zaslona,.skip{display:none!important}.card{padding:0;margin:0 0 10mm;box-shadow:none}.callout{border:.5pt solid #999;padding:3mm 4mm}.callout.remember{background:#F1CFDD;-webkit-print-color-adjust:exact;print-color-adjust:exact}.q{padding:3mm 4mm}.q,.formula,tr,svg,figure,.callout.remember,.callout.warn,.callout.fact{break-inside:avoid}details{break-inside:avoid}h2,h3,dt{break-after:avoid}.katex-display,.rys{overflow:visible}details{border:0}summary{padding:0;font-weight:600}summary::after{display:none}details>div{padding:0}a{text-decoration:none}}
 </style>
+<style>
+/* Дизайн сайту «НМТ з фізики» для конспектів. Підключати після <style> конспекту. */
+:root{
+  --p1:#F1CFDD;--p2:#F7DDE7;--p3:#ECC0D2;--p4:#F4D0D2;--p5:#EBCBE2;
+  --tlo:#F1CFDD;--liniia:rgba(41,35,37,.15);--svitla:#EEF0E4;--serpanok:rgba(241,207,221,.5);
+  --arkush:linear-gradient(155deg,#FFFFFFF2,#FFFCFCD9 60%,#FFFFFFE6);--sklo:linear-gradient(155deg,#FFFFFFB8,#FFFFFF66 55%,#FFFFFF8F);--sklo2:#FFFFFF99;
+  --krai:inset 0 1px 1px #FFFFFF,inset 1px 0 1px #FFFFFFB3,inset 0 -1px 1px #FFFFFF80;
+  --tin:0 1px 2px #29232514,0 12px 32px #8A3E5E24;
+  --ridyna:linear-gradient(#A9B583,#8B9864);--ridyna-verkh:#A9B583;--naved:#E3A5BF;--povzunok:#4E5C3A;
+  --dobre:#4E5C3A;--zle:#A8325F;--r:13px;--r2:8px;--r3:11px;
+}
+:root[data-tema="temna"]{
+  --p1:#3B1F2C;--p2:#452536;--p3:#331A26;--p4:#44202E;--p5:#3A2038;
+  --tlo:#3B1F2C;--kartka:#4A2E3B;--tekst:#F2EFE2;--zelenyi:#B4C08C;--liniia:rgba(242,239,226,.2);--svitla:#F2EFE214;--serpanok:rgba(40,20,30,.6);
+  --arkush:linear-gradient(155deg,#F2EFE226,#F2EFE212 60%,#F2EFE21C);--sklo:linear-gradient(155deg,#F2EFE233,#F2EFE214);--sklo2:#F2EFE21C;
+  --krai:inset 0 1px 1px #F2EFE266,inset 1px 0 1px #F2EFE233;--tin:0 12px 32px #00000052;
+  --ridyna:linear-gradient(#66774A,#4E5C3A);--ridyna-verkh:#66774A;--povzunok:#8B9864;--dobre:#B4C08C;--zle:#F1CFDD;
+}
+body{background:var(--storinka,var(--p1));transition:background-color .4s}
+html{scroll-padding-top:84px}
+.card{scroll-margin-top:84px;border-radius:var(--r);background:var(--arkush);box-shadow:var(--krai),var(--tin)}
+.card h2{font-size:2rem;gap:10px}.card h2 .num{font:inherit;color:inherit}
+em{font-family:var(--zaholovky);font-style:italic}
+.hero{padding-top:36px}.hero h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}.hero h1 em{color:inherit}
+.toc a:hover{background:var(--naved);color:var(--na-rozh)}
+.callout{background:var(--sklo2);box-shadow:var(--krai),0 4px 14px #29232512}
+.callout,.q,details{border-radius:var(--r2)}
+.callout.remember{background:var(--rozh);box-shadow:inset 0 1px 1px #FFFFFFCC}
+.callout.warn{background:none;box-shadow:none}
+.q{border:0;background:var(--sklo2);box-shadow:var(--krai),0 4px 14px #29232512}
+details{border:0;background:var(--sklo2);box-shadow:var(--krai),0 2px 8px #29232510}
+summary{border-radius:var(--r2)}summary:hover{background:var(--naved)}
+.tools button,.zakryty,.do-sadu,.nmt-btn{border-radius:var(--r3)}
+.tools button{background:var(--sklo);box-shadow:var(--krai),var(--tin)}
+.tools .bilshe[aria-expanded="true"]{background:var(--ridyna)}
+[data-nav="prykhovana"] .toc{background:var(--kartka);border-radius:0 var(--r) var(--r) 0}
+:focus-visible{outline-color:var(--pidkr)}
+
+/* верхня скляна смуга */
+.nmt-bar{position:sticky;top:10px;z-index:15;max-width:1000px;margin:10px auto 0;padding:0 12px}
+.nmt-bar>div{position:relative;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:15px;overflow:hidden;background:var(--sklo);box-shadow:var(--krai),var(--tin);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+.nmt-bar b{flex:1;min-width:0;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nmt-bar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:var(--ridyna)}
+.nmt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:0;background:var(--sklo2);color:var(--tekst);box-shadow:var(--krai),0 2px 8px #29232514;font:600 1rem/1.3 var(--shryft);text-decoration:none;cursor:pointer}
+.nmt-btn:hover{background:var(--naved);color:#292325}
+.nmt-btn.main{background:var(--ridyna);color:#292325}
+:root[data-tema="temna"] .nmt-btn.main{background:linear-gradient(#A9B583,#8B9864)}
+.nmt-btn.main:hover{background:linear-gradient(#B7C292,#98A571)}
+
+/* термін, ніби виділений пальцем */
+.termin{font-style:normal;background:var(--rozh);color:var(--na-rozh);padding:.14em .16em;margin:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+dl.terms dt{line-height:2}
+.termin>i{display:inline-block;position:relative;width:0;height:0}
+.termin>i:first-child{left:-.16em}.termin>i:last-child{left:.16em}
+.termin>i::before{content:"";position:absolute;left:-1px;top:-1.08em;width:2px;height:1.46em;background:var(--povzunok)}
+.termin>i::after{content:"";position:absolute;left:-4px;width:8px;height:8px;border-radius:50%;background:var(--povzunok)}
+.termin>i:first-child::after{top:calc(-1.08em - 6px)}.termin>i:last-child::after{top:calc(.38em - 2px)}
+.nmt-foto{display:grid;place-items:center;min-height:180px;margin-bottom:12px;border-radius:var(--r2);background:var(--sklo2);box-shadow:var(--krai);font-size:.875rem}
+
+/* тести */
+.t-opts{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.t-opts li{margin:0}
+.t-opts label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:var(--r2);background:var(--sklo2);box-shadow:var(--krai),0 1px 4px #29232518;cursor:pointer}
+.t-opts input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--povzunok)}
+.t-opts label:hover,.t-opts label:has(:checked){background:var(--naved);color:#292325}
+.t-rows{display:grid;gap:8px;margin-top:16px}
+.t-rows>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.t-rows b{min-width:22px}
+.t-rows label{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r3);background:var(--sklo2);box-shadow:var(--krai),0 1px 4px #29232518;font-weight:600;cursor:pointer}
+.t-rows input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.t-rows label:hover,.t-rows label:has(:checked){background:var(--naved);color:#292325}
+.t-rows label:has(:focus-visible){outline:2px solid var(--pidkr);outline-offset:2px}
+.t-num{display:grid;gap:4px;margin-top:16px;font-weight:600}
+.t-num input,.t-num textarea{width:100%;max-width:220px;min-height:46px;padding:8px 14px;border:0;border-radius:var(--r2);background:var(--sklo2);color:var(--tekst);box-shadow:inset 0 2px 5px #29232533;font:400 1rem/1.5 var(--shryft)}
+.t-num textarea{max-width:none;min-height:110px}
+.t-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.t-act p{margin:0}
+.t-res{margin-top:16px}.t-res p{margin-bottom:8px}
+.t-ok{color:var(--dobre);font-weight:700}.t-bad{color:var(--zle);font-weight:700}
+.t-two{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}
+.t-side{position:sticky;top:84px;padding:16px;border-radius:var(--r2);background:var(--sklo2);box-shadow:var(--krai),0 4px 14px #29232512}
+.t-side p{margin:0 0 8px}.t-side small{display:block;margin:6px 0 14px}
+.t-tube{height:14px;padding:2px;border-radius:7px;background:var(--sklo2);box-shadow:inset 0 2px 5px #29232533;overflow:hidden}
+.t-tube i{display:block;height:100%;width:var(--p,0%);border-radius:4px;background:var(--ridyna)}
+.t-list{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+.t-list button{min-height:36px;padding:0;border:0;border-radius:6px;background:var(--sklo2);color:var(--tekst);box-shadow:var(--krai),0 1px 3px #29232518;font:600 .8125rem var(--shryft);cursor:pointer}
+.t-list button.a{background:var(--ridyna);color:#292325}:root[data-tema="temna"] .t-list button.a{color:#F2EFE2}
+.t-list button[aria-current]{outline:2px solid var(--pidkr)}
+.t-side .nmt-btn{width:100%;margin-top:8px;padding-inline:8px}
+.t-two:not(.kinets) .t-q:not(.zaraz){display:none}
+.t-q{margin-top:0}
+.t-bal{position:relative;display:none;min-height:190px;margin-bottom:18px;padding:20px 24px;border-radius:var(--r);overflow:hidden;background:var(--sklo2);box-shadow:var(--krai),var(--tin)}
+.kinets .t-bal{display:block}.t-bal>*{position:relative;z-index:1}
+.t-bal strong{display:block;font-size:4rem;line-height:1;font-weight:700;margin-bottom:8px}
+.t-bal>i{position:absolute;z-index:0;inset:auto 0 0;height:var(--p,0%);background:var(--ridyna)}
+.t-bal>i::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:calc(100% + 120px);height:10px;background:var(--ridyna-verkh);-webkit-mask:var(--khvylia);mask:var(--khvylia);animation:t-khvylia 7s linear infinite;--khvylia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 5Q30-4 60 5T120 5V10H0Z'/%3E%3C/svg%3E") 0 0/120px 10px repeat-x}
+@keyframes t-khvylia{to{transform:translateX(-120px)}}
+@media (prefers-reduced-motion:reduce){.t-bal>i::before{animation:none}body{transition:none}}
+@media (max-width:760px){.t-two{grid-template-columns:minmax(0,1fr)}.t-side{position:static}.t-list{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}}
+@media (max-width:640px){.card h2{font-size:1.5rem}.nmt-bar .do-sadu-t{display:none}.nmt-btn{padding-inline:12px}}
+@media print{body{background:#fff}.nmt-bar,.t-side,.t-bal,.t-act,.t-res,.t-num,.t-rows{display:none!important}.t-two{display:block}.t-two .t-q{display:block!important}.card,.q,.callout,details{background:none;box-shadow:none}.q{border:.5pt solid #999}.t-opts label{min-height:0;padding:0;background:none;box-shadow:none}.t-opts input{display:none}.termin>i{display:none}}
+</style>
 </head>
 <body data-nav="prykhovana">
 <a class="skip" href="#main">До змісту</a>
 <header class="hero"><div class="hero-in">
-<span class="eyebrow">[Предмет, Клас]</span>
+<a class="do-sadu" href="../../index.html#/konspekty">← До саду</a>
+<span class="eyebrow">[Предмет], [Курс або клас], [Заняття N]</span>
 <h1>[Тема] <em>[2–3 слова-акцент]</em></h1>
 <p class="lead">[Головна ідея одним-двома реченнями]</p>
 </div></header>
 <main class="page" id="main">
 <nav class="toc" aria-label="Зміст"></nav>
 
-<!-- ЗРАЗОК КОМПОНЕНТІВ — заміни реальним змістом, стилі не чіпай -->
 <section class="card">
-<h2><span class="num">01</span>Назва розділу</h2>
-<p>Звичайний текст розділу. <strong>Ключове слово</strong> виділяється жирним.</p>
-<h3>Підзаголовок</h3>
-<div class="formula">$$d = \frac{V}{S}$$</div>
-<p class="where">де $d$ — діаметр молекули (м); $V$ — об'єм краплі (м³); $S$ — площа плями (м²).</p>
-<div class="callout remember"><b>Запам'ятай</b>Головна думка або визначення.</div>
-<div class="callout info"><b>Довідка</b>Пояснення поняття або приклад розв'язання.</div>
-<div class="callout fact"><b>Цікавий факт</b>Маловідома деталь.</div>
-<div class="callout warn"><b>Типова помилка</b>Що учні часто плутають і як правильно.</div>
+<h2><span class="num"></span>Маршрут і результати заняття</h2>
+<p>Сьогодні: <strong>[Тема 1]</strong> і <strong>[Тема 2]</strong>. [Що було минулого разу і що буде далі, одним-двома реченнями.]</p>
+<h3>Чого Ви навчитеся і як себе перевірити</h3>
 <table>
-<tr><th>Величина</th><th>Позначення</th><th>Одиниця СІ</th></tr>
-<tr><td>Діаметр</td><td>$d$</td><td>м</td></tr>
+<tr><th>Уміння</th><th>Вмію</th><th>Частково</th><th>Ще ні</th></tr>
+<tr><td><strong>1. [Назва вміння]</strong><br>[Що саме роблю]</td><td>[Ознака, що вдалося]</td><td>[Що ще плутаю]</td><td>[Типова хибна думка]</td></tr>
+<tr><td><strong>2. [Назва вміння]</strong><br>[Що саме роблю]</td><td>[Ознака, що вдалося]</td><td>[Що ще плутаю]</td><td>[Типова хибна думка]</td></tr>
 </table>
-<dl class="terms"><dt>Термін</dt><dd>Пояснення простими словами.</dd></dl>
-<div class="q">
-<p><strong>1.</strong> Питання тесту?</p>
-<ul class="options"><li>А) варіант</li><li>Б) варіант</li><li>В) варіант</li><li>Г) варіант</li></ul>
-</div>
-<details><summary>Відповіді та пояснення</summary><div><p><strong>1. Б.</strong> Пояснення.</p></div></details>
-<p>Пропуск для заповнення: швидкість зростає, коли температура <span class="gap"></span>.</p>
 </section>
 
-<footer>© Дарина Проволовська, [рік]</footer>
+<section class="card">
+<h2><span class="num"></span>Головна ідея уроку</h2>
+<div class="callout remember"><b>[Велика ідея]</b>[Думка, заради якої існує цей урок, двома-трьома реченнями.]</div>
+<h3>Як сьогоднішнє спирається на вже вивчене</h3>
+<ul>
+<li><strong>[Знайоме поняття]</strong>: [що в ньому нового сьогодні].</li>
+<li><strong>[Знайоме поняття]</strong>: [що в ньому нового сьогодні].</li>
+</ul>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Словничок</h2>
+<!-- терміни виділяються рожевим із повзунками автоматично -->
+<dl class="terms">
+<dt>[Термін]</dt><dd>[Пояснення простими словами.]</dd>
+<dt>[Термін із позначенням] $T$</dt><dd>[Пояснення простими словами.]</dd>
+<dt>[Термін]</dt><dd>[Пояснення простими словами.]</dd>
+</dl>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>[Назва розділу теорії]</h2>
+<p>[Вступ до теми.] <strong>[Ключове слово]</strong> виділяйте жирним, а <em>[слово з наголосом]</em> курсивом.</p>
+<h3>[Підзаголовок]</h3>
+<!-- формула і пояснення КОЖНОЇ величини з одиницею -->
+<div class="formula">$$v = \frac{s}{t}$$</div>
+<p class="where">де $v$ — швидкість (м/с); $s$ — шлях (м); $t$ — час (с). [Коли формулу можна застосовувати.]</p>
+<!-- рисунок: замініть лінію графіка, підписи та aria-label -->
+<svg width="460" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="[Що зображено на рисунку]">
+<path d="M60,190H420M60,140H420M60,90H420M60,40H420M150,40V240M240,40V240M330,40V240M420,40V240" stroke="var(--zalyvka)" stroke-width="1" fill="none"/>
+<path d="M60,24V240H438M55,33L60,24L65,33M429,235L438,240L429,245" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<path d="M60,200L400,60" stroke="var(--zelenyi)" stroke-width="3.5" fill="none"/>
+<g font-family="Montserrat" font-size="14" fill="currentColor"><text x="72" y="30">x, м</text><text x="424" y="262">t, с</text><text x="44" y="256">0</text></g>
+</svg>
+<p>На рисунку: [що показує графік].</p>
+<div class="callout remember"><b>Запам’ятайте</b>[Головна думка або означення.]</div>
+<div class="callout info"><b>Довідка</b>[Виведення формули або короткий приклад.]</div>
+<div class="callout warn"><b>Типова помилка</b>[Що часто плутають і як правильно.]</div>
+<div class="callout fact"><b>Цікавий факт</b>[Перевірена маловідома деталь.]</div>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Задачі на занятті</h2>
+<h3>Задача 1. [Коротка назва]</h3>
+<p>[Умова задачі.]</p>
+<div class="callout info"><b>Розв’язання</b>
+<p>Дано: [величини в СІ].</p>
+<p>1) [Перший крок і формула.]</p>
+<p>2) [Обчислення з одиницями.]</p>
+<p><strong>Відповідь: [число й одиниця].</strong></p></div>
+<h3>Задача 2. [Коротка назва]</h3>
+<p>[Умова задачі.]</p>
+<div class="callout info"><b>Розв’язання</b>
+<p>[Розв’язання.]</p>
+<p><strong>Відповідь: [число й одиниця].</strong></p></div>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Домашнє завдання</h2>
+<p>Розв’яжіть самостійно, а потім перевірте відповідь.</p>
+<!-- одна відповідь -->
+<div class="q"><p><strong>1.</strong> [Запитання з однією правильною відповіддю.]</p>
+<ul class="options"><li>А) [варіант]</li><li>Б) [варіант]</li><li>В) [варіант]</li><li>Г) [варіант]</li></ul></div>
+<details><summary>Відповідь 1</summary><div><p><strong>Б.</strong> [Пояснення.]</p></div></details>
+<!-- відповідність -->
+<div class="q"><p><strong>2.</strong> Установіть відповідність між [чим] і [чим].</p>
+<table><tr><th>[Що]</th><th>[Відповідник]</th></tr><tr><td>1 [пункт]</td><td>А [відповідник]</td></tr><tr><td>2 [пункт]</td><td>Б [відповідник]</td></tr><tr><td>3 [пункт]</td><td>В [відповідник]</td></tr><tr><td>4 [пункт]</td><td>Г [відповідник]</td></tr><tr><td></td><td>Д [зайвий]</td></tr></table></div>
+<details><summary>Відповідь 2</summary><div><p><strong>1–Б, 2–А, 3–Г, 4–В.</strong> [Пояснення.]</p></div></details>
+<!-- розрахункова: лише розгорнута відповідь -->
+<div class="q"><p><strong>3.</strong> [Умова розрахункової задачі.]</p>
+</div>
+<details><summary>Відповідь 3</summary><div><p>[Хід розв’язання.] Відповідь: [число й одиниця].</p></div></details>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Таблиця величин і одиниць СІ</h2>
+<table>
+<tr><th>Величина</th><th>Позначення</th><th>Одиниця СІ</th><th>Вектор чи скаляр</th></tr>
+<tr><td>Швидкість</td><td>$\vec v$</td><td>м/с</td><td>вектор</td></tr>
+<tr><td>[Величина]</td><td>[позначення]</td><td>[одиниця]</td><td>[вектор або скаляр]</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Типові помилки</h2>
+<div class="callout warn"><b>Типова помилка 1: [назва]</b>[Як роблять неправильно і як правильно.]</div>
+<div class="callout warn"><b>Типова помилка 2: [назва]</b>[Як роблять неправильно і як правильно.]</div>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Цікаві факти та ілюстрації</h2>
+<div class="callout fact"><b>Цікавий факт: [назва]</b>[Текст факту.]</div>
+<!-- покладіть рисунок у теку img і впишіть його назву замість foto.jpg -->
+<figure class="img-slot">
+<img src="../../img/foto.jpg" alt="[Що видно на зображенні]">
+<figcaption><b>Ілюстрація 1:</b> [на що дивитися]. <small>Фото: [автор, ліцензія, джерело]</small></figcaption>
+</figure>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Ключовий висновок і концепт-карта</h2>
+<div class="callout remember"><b>Ключовий висновок</b>
+<p>1. [Перша думка.]</p>
+<p>2. [Друга думка.]</p>
+<p>3. [Третя думка.]</p></div>
+<h3>Як поняття пов’язані між собою</h3>
+<svg width="640" viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="[Концепт-карта: які поняття і як пов’язані]">
+<defs><marker id="strilka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--zelenyi)"/></marker></defs>
+<g fill="var(--zalyvka)" stroke="currentColor" stroke-width="1.6"><rect x="200" y="16" width="240" height="46" rx="8" fill="var(--kartka)" stroke="var(--akcent)" stroke-width="2.5"/><rect x="30" y="220" width="180" height="46" rx="8"/><rect x="230" y="220" width="180" height="46" rx="8"/><rect x="430" y="220" width="180" height="46" rx="8"/></g>
+<g stroke="var(--zelenyi)" stroke-width="2" marker-end="url(#strilka)"><path d="M260,62L130,218"/><path d="M320,62V218"/><path d="M380,62L510,218"/></g>
+<g font-family="Montserrat" font-size="14" fill="currentColor" text-anchor="middle"><text x="320" y="44">[Головна ідея]</text><text x="120" y="248">[Поняття 1]</text><text x="320" y="248">[Поняття 2]</text><text x="520" y="248">[Поняття 3]</text></g>
+<g font-family="Montserrat" font-size="13" fill="var(--zelenyi)"><text x="180" y="140" text-anchor="end">[зв’язок]</text><text x="330" y="140">[зв’язок]</text><text x="460" y="140">[зв’язок]</text></g>
+</svg>
+<p>Читайте стрілки як речення: «[Головна ідея] [зв’язок] [поняття]».</p>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Перевірте себе</h2>
+<details><summary>1. [Запитання на розуміння?]</summary><div><p>[Відповідь.]</p></div></details>
+<details><summary>2. [Запитання на розуміння?]</summary><div><p>[Відповідь.]</p></div></details>
+<details><summary>3. [Запитання на розуміння?]</summary><div><p>[Відповідь.]</p></div></details>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Вихідний квиток (3–5 хв)</h2>
+<p><strong>Нова ситуація.</strong> [Коротка умова, якої ще не було на занятті.]</p>
+<ol><li>[Перше завдання.]</li><li>[Друге завдання.]</li></ol>
+<p>Відповідь: $v =$ <span class="gap"></span> м/с, напрям <span class="gap"></span>.</p>
+<details><summary>Розв’язання і критерії</summary><div>
+<p>[Розв’язання.]</p>
+<p><strong>Вдалося:</strong> [ознаки].<br><strong>Частково:</strong> [ознаки].<br><strong>Ще ні:</strong> [ознаки].</p></div></details>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Тест: 7 завдань</h2>
+<p>Відповіді зберігаються у Вашому браузері. Пояснення з’являться після завершення.</p>
+<!-- одна відповідь -->
+<div class="q"><p><strong>1.</strong> [Запитання з однією правильною відповіддю.]</p>
+<ul class="options"><li>А) [варіант]</li><li>Б) [варіант]</li><li>В) [варіант]</li><li>Г) [варіант]</li></ul></div>
+<!-- так або ні -->
+<div class="q"><p><strong>2.</strong> [Твердження, з яким треба погодитися або ні.]</p>
+<ul class="options"><li>Так</li><li>Ні</li></ul></div>
+<!-- кілька відповідей -->
+<div class="q"><p><strong>3.</strong> Виберіть усі правильні твердження про [що].</p>
+<ul class="options"><li>А) [варіант]</li><li>Б) [варіант]</li><li>В) [варіант]</li><li>Г) [варіант]</li><li>Д) [варіант]</li></ul></div>
+<!-- відповідність -->
+<div class="q"><p><strong>4.</strong> Установіть відповідність між [чим] і [чим].</p>
+<table><tr><th>[Що]</th><th>[Відповідник]</th></tr><tr><td>1 [пункт]</td><td>А [відповідник]</td></tr><tr><td>2 [пункт]</td><td>Б [відповідник]</td></tr><tr><td>3 [пункт]</td><td>В [відповідник]</td></tr><tr><td>4 [пункт]</td><td>Г [відповідник]</td></tr><tr><td></td><td>Д [зайвий]</td></tr></table></div>
+<!-- послідовність -->
+<div class="q"><p><strong>5.</strong> Розташуйте кроки в правильному порядку.</p>
+<ul class="options"><li>А) [крок]</li><li>Б) [крок]</li><li>В) [крок]</li><li>Г) [крок]</li></ul></div>
+<!-- число -->
+<div class="q"><p><strong>6.</strong> [Умова розрахункової задачі.] Відповідь запишіть у м/с, з точністю до десятих.</p>
+</div>
+<!-- відкрите запитання -->
+<div class="q"><p><strong>7.</strong> [Запитання, на яке треба відповісти розгорнуто.]</p>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="num"></span>Ключ відповідей</h2>
+<details><summary>Відповіді та пояснення до тесту</summary><div>
+<p><strong>1. Б.</strong> [Чому саме так і в чому пастка інших варіантів.]</p>
+<p><strong>2. Ні.</strong> [Пояснення.]</p>
+<p><strong>3. А, В, Д.</strong> [Пояснення.]</p>
+<p><strong>4. 1–Б, 2–А, 3–Г, 4–В.</strong> [Пояснення.]</p>
+<p><strong>5. Б → А → В → Г.</strong> [Пояснення.]</p>
+<p><strong>6. ≈ 12,6 м/с.</strong> [Обчислення.]</p>
+<p><strong>7.</strong> [Зразок розгорнутої відповіді та критерії.]</p>
+</div></details>
+</section>
+
+<footer>© Дарина Проволовська, <span class="rik"></span></footer>
 </main>
 <div class="tools" aria-label="Інструменти">
 <div class="tools-menu" id="instrumenty">
@@ -152,6 +440,10 @@ footer{margin-top:48px;font-size:.8125rem}
 </div>
 <button type="button" class="bilshe" title="Більше" aria-label="Більше: зміст, шрифт, друк, перехід" aria-controls="instrumenty"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
 </div>
+<script>
+document.querySelectorAll('main .num').forEach(function(n,i){n.textContent=String(i+1).padStart(2,'0')});
+document.querySelector('.rik').textContent=new Date().getFullYear();
+</script>
 <script>
 (function(){
   var toc=document.querySelector('.toc');
@@ -211,6 +503,122 @@ footer{margin-top:48px;font-size:.8125rem}
   var closed=[];
   addEventListener('beforeprint',function(){closed=[].filter.call(document.querySelectorAll('details'),function(d){return !d.open});closed.forEach(function(d){d.open=true})});
   addEventListener('afterprint',function(){closed.forEach(function(d){d.open=false})});
+})();
+</script>
+<script>
+/* Дизайн і тести сайту «НМТ з фізики» для конспектів. Підключати останнім рядком перед </body>.
+   Тести збираються самі: запитання беруться з блоків .q, відповіді — з розділу «Ключ відповідей» або з <details> після запитання. */
+(function(){
+  var d=document,root=d.documentElement;
+  var $=function(s,r){return (r||d).querySelector(s)},$$=function(s,r){return [].slice.call((r||d).querySelectorAll(s))};
+  var el=function(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  var btn=function(x,c,f){var b=el('button','nmt-btn'+(c?' '+c:''),x);b.type='button';b.onclick=f;return b};
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+  /* рожеве тло: випадковий відтінок */
+  d.body.style.setProperty('--storinka','var(--p'+(1+Math.floor(Math.random()*5))+')');
+
+  /* верхня смуга */
+  var bar=el('div','nmt-bar'),bi=el('div'),sad=$('.hero .do-sadu');
+  if(sad){var a=el('a','nmt-btn','←');a.href=sad.getAttribute('href');a.setAttribute('aria-label',sad.textContent.replace('←','').trim());a.append(el('span','do-sadu-t','\u00a0'+sad.textContent.replace('←','').trim()));bi.append(a);sad.remove()}
+  bi.append(el('b','',d.title.split(' — ')[0]));
+  var zm=$('.tools .zmist');if(zm)bi.append(btn('Зміст','',function(e){e.stopPropagation();zm.click()}));
+  var tb=btn('','',function(){var t=root.dataset.tema!=='temna';if(t)root.dataset.tema='temna';else delete root.dataset.tema;try{localStorage.setItem('tema',t?'temna':'svitla')}catch(e){}tn()});
+  var tn=function(){var t=root.dataset.tema==='temna';tb.textContent=t?'Світла':'Темна';tb.setAttribute('aria-label',t?'Увімкнути світлу тему':'Увімкнути темну тему')};tn();bi.append(tb);
+  var pr=el('i');bi.append(pr);bar.append(bi);d.body.prepend(bar);
+  var skip=$('.skip');if(skip)d.body.prepend(skip);
+  var chyt=function(){var h=root.scrollHeight-innerHeight;pr.style.setProperty('--p',(h>0?Math.min(100,scrollY/h*100):0)+'%')};addEventListener('scroll',chyt,{passive:true});chyt();
+
+  /* терміни словничка */
+  $$('dl.terms dt').forEach(function(t){var s=el('dfn','termin');s.append(el('i'));while(t.firstChild)s.append(t.firstChild);s.append(el('i'));t.append(s)});
+
+  /* якщо файлу з рисунком немає */
+  $$('figure img').forEach(function(i){var f=function(){i.replaceWith(el('div','nmt-foto','Зображення ще не додано'))};if(i.complete&&!i.naturalWidth&&i.loading!=='lazy')f();else i.addEventListener('error',f)});
+
+  /* ---------- розпізнавання відповіді ---------- */
+  var LIT='АБВГД';
+  function rozbir(s,q){
+    s=s.replace(/\s+/g,' ').trim();var li=$$('.options li',q),p=s.match(/\d\s*[–-]\s*[А-Д]/g),m;
+    if(p){var v={};p.forEach(function(x){v[x[0]]=x.slice(-1)});return{t:'para',v:v}}
+    if(s.indexOf('→')>0)return{t:'cherha',v:s.match(/[А-Д]/g).join('')};
+    if((m=s.match(/^(Так|Ні)(?![а-яіїє])/)))return{t:'odna',v:m[1]};
+    if((m=s.match(/^[А-Д](\s*,\s*[А-Д])+/)))return{t:'kilka',v:m[0].replace(/[^А-Д]/g,'')};
+    if((m=s.match(/^([А-Д])\.?$/)))return{t:'odna',v:m[1]};
+    if(!li.length&&(m=s.match(/[−-]?\d+(,\d+)?/))){var n=m[0],k=(n.split(',')[1]||'').length,x=+n.replace('−','-').replace(',','.');return{t:'chyslo',v:x,d:s.indexOf('≈')>=0?.5*Math.pow(10,-k)+1e-9:Math.max(1e-9,Math.abs(x)*.005)}}
+    return{t:'vidkryta'};
+  }
+  var uid=0;
+  function pole(type,name,val){var i=el('input');i.type=type;i.name=name;i.value=val;return i}
+  /* перетворює блок .q на інтерактивне запитання */
+  function zapyt(q,r){
+    var n='t'+(++uid),ol=$('.options',q),o={q:q,r:r};
+    if(r.t==='odna'||r.t==='kilka'){
+      var tp=r.t==='odna'?'radio':'checkbox';
+      if(!ol){ol=el('ul');LIT.slice(0,4).split('').forEach(function(l){ol.append(el('li','',l+')'))});q.append(ol)}
+      ol.className='t-opts';
+      $$('li',ol).forEach(function(li){var x=li.textContent.trim(),m=x.match(/^([А-Д])\)/),lb=el('label'),sp=el('span');while(li.firstChild)sp.append(li.firstChild);lb.append(pole(tp,n,m?m[1]:x),sp);li.append(lb)});
+      o.get=function(){return $$('input:checked',ol).map(function(i){return i.value}).join('')};
+      o.ok=function(){return o.get()===r.v};
+    }else if(r.t==='cherha'){
+      ol.className='t-opts';var h=pole('hidden',n,''),out=el('p','','Натискайте кроки по черзі'),syn=function(){out.textContent=h.value?'Ваш порядок: '+h.value.split('').join(' → '):'Натискайте кроки по черзі';$$('input[type=checkbox]',ol).forEach(function(c){c.checked=h.value.indexOf(c.value)>=0})};
+      $$('li',ol).forEach(function(li){var l=li.textContent.trim()[0],lb=el('label'),sp=el('span');while(li.firstChild)sp.append(li.firstChild);var c=pole('checkbox','',l);c.onchange=function(){h.value=c.checked?h.value+l:h.value.replace(l,'');syn()};lb.append(c,sp);li.append(lb)});
+      out.setAttribute('role','status');out.style.marginTop='12px';q.append(h,out);o.syn=syn;
+      o.get=function(){return h.value};o.ok=function(){return h.value===r.v};
+    }else if(r.t==='para'){
+      var w=el('div','t-rows'),ks=Object.keys(r.v);
+      ks.forEach(function(k){var g=el('div');g.setAttribute('role','radiogroup');g.setAttribute('aria-label','Відповідь до '+k);g.append(el('b','',k));LIT.split('').forEach(function(l){var lb=el('label','',l);lb.prepend(pole('radio',n+k,l));g.append(lb)});w.append(g)});q.append(w);
+      o.get=function(){return ks.map(function(k){var c=$('input[name='+n+k+']:checked',w);return c?k+c.value:''}).join('')};
+      o.povna=function(){return $$('input:checked',w).length===ks.length};
+      o.ok=function(){return ks.every(function(k){var c=$('input[name='+n+k+']:checked',w);return c&&c.value===r.v[k]})};
+    }else{
+      var lb=el('label','t-num',r.t==='chyslo'?'Ваша відповідь (число)':'Ваша відповідь'),i=r.t==='chyslo'?pole('text',n,''):el('textarea');i.name=n;i.autocomplete='off';lb.append(i);q.append(lb);
+      o.get=function(){return i.value.trim()};
+      o.ok=function(){if(r.t!=='chyslo')return null;var x=i.value.replace(/\s/g,'').replace('−','-').replace(',','.');return x!==''&&Math.abs(+x-r.v)<=r.d};
+    }
+    o.stan=function(v){var f=$$('input,textarea',q);if(v===undefined)return f.map(function(x){return /radio|checkbox/.test(x.type)?+x.checked:x.value});f.forEach(function(x,j){if(v[j]===undefined)return;if(/radio|checkbox/.test(x.type))x.checked=!!v[j];else x.value=v[j]});if(o.syn)o.syn()};
+    return o;
+  }
+  var vyrok=function(ok){return ok?el('span','t-ok','✓ Правильно'):el('span','t-bad','✗ Неправильно')};
+
+  /* ---------- великий тест ---------- */
+  var rozdil=function(re){return $$('main .card').filter(function(s){var h=$('h2',s);return h&&re.test(h.textContent.replace(/^\s*\d+/,'').trim())})[0]};
+  var ts=rozdil(/^Тест/),ks=rozdil(/^Ключ(?!ов)/);
+  if(ts&&ks){
+    var kl={};$$('p',ks).forEach(function(p){var s=$('strong',p),m=s&&s.textContent.match(/^\s*(\d+)\.\s*([\s\S]*)$/);if(m)kl[m[1]]={s:m[2],p:p}});
+    var Q=[];$$('.q',ts).forEach(function(q){var s=$('strong',q),m=s&&s.textContent.match(/^(\d+)\./);if(!m||!kl[m[1]])return;
+      var o=zapyt(q,rozbir(kl[m[1]].s,q));o.n=m[1];o.res=el('div','t-res');o.res.hidden=true;o.v=el('p');var pc=kl[m[1]].p.cloneNode(true);o.res.append(o.v,pc);q.append(o.res);q.classList.add('t-q');Q.push(o)});
+    if(Q.length){
+      var key='test:'+location.pathname,two=el('div','t-two'),side=el('aside','t-side'),st=el('div'),cur=0,kin=false,pevno=false;
+      Q[0].q.before(two);two.append(side,st);
+      var bal=el('div','t-bal'),bs=el('strong'),bp=el('p'),bl=el('i');bal.append(bs,bp,bl);st.append(bal);Q.forEach(function(o){st.append(o.q)});
+      var tq=el('p'),tube=el('div','t-tube'),ti=el('i'),sm=el('small'),list=el('div','t-list');tube.append(ti);tq.style.fontWeight=600;
+      var msg=el('p');msg.setAttribute('role','status');
+      var nz=btn('← Назад','',function(){na(cur-1)}),dl=btn('Далі →','main',function(){na(cur+1)}),act=el('div','t-act');act.append(nz,dl);st.append(act);
+      var fin=btn('Завершити тест','main',function(){if(kin){zanovo();return}var b=Q.filter(function(o){return !o.get()}).length;if(b&&!pevno){pevno=true;msg.textContent='Без відповіді: '+b+'. Натисніть ще раз, щоб завершити.';return}kinets()});
+      Q.forEach(function(o,i){var b=el('button','',o.n);b.type='button';b.onclick=function(){na(i)};list.append(b)});
+      side.append(tq,tube,sm,list,fin,msg);
+      var onov=function(){var k=0;Q.forEach(function(o,i){var h=!!o.get();k+=h;var b=list.children[i];b.classList.toggle('a',h);if(i===cur&&!kin)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.setAttribute('aria-label','Запитання '+o.n+(h?', є відповідь':''));o.q.classList.toggle('zaraz',i===cur)});
+        tq.textContent=kin?'Тест завершено':'Запитання '+Q[cur].n+' з '+Q.length;sm.textContent='Є відповідь: '+k+' з '+Q.length;ti.style.setProperty('--p',k/Q.length*100+'%');nz.hidden=kin||!cur;dl.hidden=kin||cur===Q.length-1;nz.style.display=nz.hidden?'none':'';dl.style.display=dl.hidden?'none':'';fin.textContent=kin?'Пройти ще раз':'Завершити тест'};
+      var zber=function(){store.set(key,{a:Q.map(function(o){return o.stan()}),c:cur,k:kin})};
+      var na=function(i){cur=i;onov();zber();if(kin)Q[i].q.scrollIntoView({block:'center'});else if(two.getBoundingClientRect().top<0||innerWidth<=760)st.scrollIntoView({block:'start'})};
+      var kinets=function(tykho){kin=true;msg.textContent='';var z=Q.filter(function(o){return o.ok()!==null}),b=z.filter(function(o){return o.ok()}).length,p=Math.round(b/z.length*100),v=Q.length-z.length;
+        Q.forEach(function(o){var k=o.ok();o.v.replaceChildren(k===null?el('strong','','Звірте свою відповідь із поясненням'):vyrok(k));o.res.hidden=false;$$('input,textarea',o.q).forEach(function(x){x.disabled=true})});
+        bs.textContent=b+' з '+z.length;bp.textContent='Правильних відповідей: '+p+'%.'+(v?' Відкриті запитання ('+v+') звірте самостійно.':'');bl.style.setProperty('--p',p+'%');two.classList.add('kinets');onov();zber();if(!tykho)two.scrollIntoView({block:'start'})};
+      var zanovo=function(){kin=pevno=false;Q.forEach(function(o){o.res.hidden=true;$$('input,textarea',o.q).forEach(function(x){x.disabled=false;if(/radio|checkbox/.test(x.type))x.checked=false;else x.value=''});if(o.syn)o.syn()});two.classList.remove('kinets');na(0)};
+      st.addEventListener('input',function(){pevno=false;msg.textContent='';onov();zber()});
+      var s0=store.get(key);if(s0&&s0.a&&s0.a.length===Q.length){Q.forEach(function(o,i){o.stan(s0.a[i])});cur=Math.min(s0.c||0,Q.length-1);if(s0.k)kinets(true)}
+      st.style.scrollMarginTop=two.style.scrollMarginTop='84px';onov();
+    }
+  }
+
+  /* ---------- домашні завдання: відповідь у <details> одразу після .q ---------- */
+  $$('main .q:not(.t-q)').forEach(function(q){
+    var dt=q.nextElementSibling;if(!dt||dt.tagName!=='DETAILS')return;
+    var s=$$('div strong',dt).map(function(x){return x.textContent.trim()}),p=s.filter(function(x){return /\d\s*[–-]\s*[А-Д]/.test(x)}),l=s.filter(function(x){return /^[А-Д]\.?$/.test(x)}),v=p[0]||(l.length===1?l[0]:'');
+    if(!v)return;
+    var o=zapyt(q,rozbir(v,q)),a=el('div','t-act'),m=el('p');m.setAttribute('role','status');
+    a.append(btn('Перевірити','main',function(){if(!o.get()||(o.povna&&!o.povna())){m.textContent=o.povna?'Оберіть відповідь у кожному рядку.':'Спершу оберіть відповідь.';return}m.replaceChildren(vyrok(o.ok()));if(o.ok())dt.open=true}),m);q.append(a);
+  });
 })();
 </script>
 </body>
